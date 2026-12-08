@@ -49,7 +49,7 @@ fi
 # PDF view https://github.com/ckan/ckanext-pdfview
 pip install git+https://github.com/ckan/ckanext-pdfview.git#egg=ckanext-pdfview
 
-install_extension "https://github.com/ckan/ckanext-xloader.git" "2.6.0" "ckanext-xloader"
+install_extension "https://github.com/ckan/ckanext-xloader.git" "2.8.0" "ckanext-xloader"
 install_extension "https://github.com/NorwegianRefugeeCouncil/ckanext-api-tracking.git" "0.6.0" "ckanext-api-tracking"
 install_extension "https://github.com/unckan/ckanext-superset.git" "0.3.1" "ckanext-superset"
 install_extension "https://github.com/okfn/ckanext-announcements.git" "0.1.8" "ckanext-announcements"
