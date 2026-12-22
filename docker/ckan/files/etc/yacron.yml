@@ -8,3 +8,11 @@ jobs:
   - name: superset-run-due-syncs
     command: source ${APP_DIR}/venv/bin/activate && ckan -c ${CKAN_INI} superset run-due-syncs
     schedule: "30 4 * * *"
+
+  - name: sync-external-csv
+    failsWhen:
+      producesStdout: false
+      producesStderr: false
+      nonzeroReturn: true
+    command: source ${APP_DIR}/venv/bin/activate && ckan -c ${CKAN_INI} sync-external-csv
+    schedule: "0 5 * * *"

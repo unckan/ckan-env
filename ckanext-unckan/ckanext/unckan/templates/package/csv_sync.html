@@ -1,0 +1,27 @@
+{% extends "package/read_base.html" %}
+
+{% block primary_content_inner %}
+  <h2>{{ _('Sincronización CSV') }}</h2>
+  {% if csv_resources %}
+    <p>{{ _('CKAN revisará estos recursos a las 05:00 UTC y actualizará el DataStore si cambia el contenido.') }}</p>
+    <ul>
+      {% for resource in csv_resources %}
+        <li>{{ resource.name or resource.id }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>{{ _('Ya no hay CSV externos de orígenes permitidos. Podés desactivar la sincronización.') }}</p>
+  {% endif %}
+  <form method="post">
+    {{ h.csrf_input() if h.csrf_input is defined }}
+    <label for="frequency">{{ _('Frecuencia') }}</label>
+    <select id="frequency" name="frequency" class="form-control">
+      {% for value, label in [('off', _('Desactivada')), ('daily', _('Diaria')), ('weekly', _('Semanal (lunes)'))] %}
+        <option value="{{ value }}"{% if frequency == value and csv_resources %} selected{% endif %}{% if not csv_resources and value != 'off' %} disabled{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">{{ _('Guardar') }}</button>
+    </div>
+  </form>
+{% endblock %}

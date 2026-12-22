@@ -1,0 +1,8 @@
+{% ckan_extends %}
+
+{% block content_primary_nav %}
+  {{ super() }}
+  {% if h.check_access('package_update', {'id': pkg.id}) and h.unckan_show_csv_settings(pkg) %}
+    {{ h.build_nav_icon('unckan_csv.settings', _('Sincronización CSV'), package_id=pkg.id, icon='refresh') }}
+  {% endif %}
+{% endblock %}
