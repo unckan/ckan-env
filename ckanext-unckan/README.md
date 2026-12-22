@@ -38,4 +38,9 @@ Sin datasets configurados el comando no hace solicitudes. Incluye datasets
 privados y omite archivos subidos a CKAN. Las cabeceras se conservan en Redis
 por 30 días y se reutilizan cuando XLoader confirma la carga. Un 304 evita
 la descarga. Con un 200, XLoader descarga el CSV y compara su hash.
-Si solo carga un extracto, los cambios fuera del extracto pueden pasar inadvertidos.
+En este entorno, XLoader rechaza archivos mayores a 10.000.000 bytes
+(`ckanext.xloader.max_content_length`) y conserva la carga anterior. El valor
+predeterminado de `ckanext.xloader.max_excerpt_lines` es 0. Si se habilitan
+extractos, el hash solo cubre el extracto y puede omitir cambios posteriores.
+El resultado `submitted` confirma el envío a la cola. Verificar el estado
+de XLoader para confirmar la carga en el DataStore.
