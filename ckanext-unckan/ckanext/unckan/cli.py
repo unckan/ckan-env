@@ -8,9 +8,7 @@ from ckan.plugins import toolkit as tk
 from .external_csv import FREQUENCY_KEY, eligible, sync_resource
 
 
-@click.command("sync-external-csv")
-def sync_external_csv():
-    """Check configured external CSV resources and enqueue XLoader."""
+def _due_dataset_ids():
     frequencies = ["daily"]
     if datetime.now(timezone.utc).weekday() == 0:
         frequencies.append("weekly")
@@ -22,7 +20,13 @@ def sync_external_csv():
         extra.state == "active",
         extra.key == FREQUENCY_KEY,
     )
-    datasets = {pid for pid, value in rows if value in frequencies}
+    return {pid for pid, value in rows if value in frequencies}
+
+
+@click.command("sync-external-csv")
+def sync_external_csv():
+    """Check configured external CSV resources and enqueue XLoader."""
+    datasets = _due_dataset_ids()
     if not datasets:
         click.echo("No hay datasets con sincronización CSV programada para hoy.")
         return
